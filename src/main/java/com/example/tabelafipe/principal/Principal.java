@@ -3,7 +3,6 @@ package com.example.tabelafipe.principal;
 import com.example.tabelafipe.model.Dados;
 import com.example.tabelafipe.service.ConsumirAPI;
 import com.example.tabelafipe.service.ConverterDados;
-
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.Scanner;
@@ -26,15 +25,21 @@ public class Principal {
             """;
 
       System.out.println(menu);
-      var opcao = ler.nextLine();
-      String endereco;
+      String endereco = null;
 
-      if (opcao.toLowerCase().contains("carr")){
-          endereco = Entrada + "cars/brands";
-      } else if (opcao.toLowerCase().contains("mot")){
-          endereco = Entrada + "motorcycles/brands";
-      } else {
-          endereco = Entrada + "trucks/brands";
+      while (endereco == null) {
+          System.out.println(menu);
+          var opcao = ler.nextLine().trim().toLowerCase();
+
+          if (opcao.contains("carr")) {
+              endereco = Entrada + "cars/brands";
+          } else if (opcao.contains("mot")) {
+              endereco = Entrada + "motorcycles/brands";
+          } else if (opcao.contains("caminh")) {
+              endereco = Entrada + "trucks/brands";
+          } else {
+              System.out.println("Opção inválida! Digite Carro, Moto ou Caminhão.\n");
+          }
       }
 
       var json = consumo.obterDados(endereco);
@@ -53,7 +58,7 @@ public class Principal {
               codigoMarca = Integer.parseInt(ler.nextLine().trim());
               break;
           } catch (NumberFormatException e) {
-              IO.println("Entrada inválida! Digite o CÓDIGO numérico da marca, não o name.");
+              IO.println("Entrada inválida! Digite o CÓDIGO numérico da marca, não o nome.");
           }
       }
 
@@ -66,6 +71,8 @@ public class Principal {
               .sorted(Comparator.comparing(Dados::code))
               .forEach(System.out::println);
 
+
+   IO.println("Digite o código do Modelo desejado: ");
 
   }
 }

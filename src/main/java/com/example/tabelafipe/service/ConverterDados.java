@@ -3,6 +3,7 @@ package com.example.tabelafipe.service;
 import org.springframework.boot.json.JsonParseException;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.type.CollectionType;
+import tools.jackson.core.JacksonException;
 
 import java.util.List;
 
@@ -13,7 +14,7 @@ public class ConverterDados implements IconverterDados {
     public <T> T converterDados(String json, Class<T> clazz) {
         try {
             return mapper.readValue(json, clazz);
-        } catch (JsonParseException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
@@ -25,7 +26,7 @@ public class ConverterDados implements IconverterDados {
 
       try {
           return mapper.readValue(json, lista);
-      } catch (JsonParseException e) {
+      } catch (JacksonException e) {
           throw new RuntimeException(e);
       }
     }
