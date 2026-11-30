@@ -13,34 +13,32 @@ public class Principal {
     private ConsumirAPI consumo = new ConsumirAPI();
     private ConverterDados converter = new ConverterDados();
 
-  public void exibirMenu() throws IOException {
-      var menu = """
+    public void exibirMenu() {
+        var menu = """
             *** OPÇÕES ***
             Carro
             Moto
             Caminhão
-            
+
             Digite uma das opções para consulta:
-            
             """;
 
-      System.out.println(menu);
-      String endereco = null;
+        String endereco = null;
 
-      while (endereco == null) {
-          System.out.println(menu);
-          var opcao = ler.nextLine().trim().toLowerCase();
+        while (endereco == null) {
+            System.out.println(menu);
+            var opcao = ler.nextLine().trim().toLowerCase();
 
-          if (opcao.contains("carr")) {
-              endereco = Entrada + "cars/brands";
-          } else if (opcao.contains("mot")) {
-              endereco = Entrada + "motorcycles/brands";
-          } else if (opcao.contains("caminh")) {
-              endereco = Entrada + "trucks/brands";
-          } else {
-              System.out.println("Opção inválida! Digite Carro, Moto ou Caminhão.\n");
-          }
-      }
+            if (opcao.contains("carr")) {
+                endereco = Entrada + "cars/brands";
+            } else if (opcao.contains("mot")) {
+                endereco = Entrada + "motorcycles/brands";
+            } else if (opcao.contains("caminh")) {
+                endereco = Entrada + "trucks/brands";
+            } else {
+                System.out.println("Opção inválida! Digite Carro, Moto ou Caminhão.\n");
+            }
+        }
 
       var json = consumo.obterDados(endereco);
       IO.println(json);
@@ -73,6 +71,8 @@ public class Principal {
 
 
    IO.println("Digite o código do Modelo desejado: ");
+   var codigoModelo = ler.nextLine().trim().toLowerCase();
+
 
   }
 }
