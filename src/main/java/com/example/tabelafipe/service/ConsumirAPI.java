@@ -21,6 +21,9 @@ public class ConsumirAPI {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+        if (response.statusCode() != 200) {
+            throw new RuntimeException("Erro na API: " + response.statusCode() + " - " + response.body());
+        }
 
         String json = response.body();
         return json;

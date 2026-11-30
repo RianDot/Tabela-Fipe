@@ -3,8 +3,8 @@ package com.example.tabelafipe.principal;
 import com.example.tabelafipe.model.Dados;
 import com.example.tabelafipe.service.ConsumirAPI;
 import com.example.tabelafipe.service.ConverterDados;
-import java.io.IOException;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Scanner;
 
 public class Principal {
@@ -70,9 +70,23 @@ public class Principal {
               .forEach(System.out::println);
 
 
-   IO.println("Digite o código do Modelo desejado: ");
-   var codigoModelo = ler.nextLine().trim().toLowerCase();
+        var urlModelos = endereco + "/" + codigoMarca + "/models";
+        var jsonModelos = consumo.obterDados(urlModelos);
+        var listaModelos = converter.obterLista(jsonModelos, Dados.class);
 
+        listaModelos.stream()
+                .sorted(Comparator.comparingInt(m -> Integer.parseInt(m.code())))
+                .forEach(System.out::println);
+
+        IO.println("Digite o Modelo desejado: ");
+        var nomeModelo = ler.nextLine().trim();
+
+        List<Dados> modelos = listaModelos.stream()
+                .filter(m -> m.name().toLowerCase().contains(nomeModelo.toLowerCase()))
+                .toList();
+
+        IO.println("Modelos Filtrados: ");
+        modelos.forEach(System.out::println);
 
   }
 }
