@@ -1,40 +1,21 @@
 package com.example.tabelafipe.model;
 
-public class Veiculo {
-    private String marca;
-    private String modelo;
-    private Double valor;
-    private String anoFabricacao;
-    public Veiculo(String marca, String modelo, Double valor, String anoFabricacao) {
-        this.marca = marca;
-        this.modelo = modelo;
-        this.valor = valor;
-        this.anoFabricacao = anoFabricacao;
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record Veiculo(
+        @JsonAlias ("vehicleType") String tipoDoVeiculo,
+        @JsonAlias ("price") String valor,
+        @JsonAlias ("brand") String marca,
+        @JsonAlias ("model")String modelo,
+        @JsonAlias ("modelYear")Integer ano,
+        @JsonAlias ("fuel")String Combustivel,
+        @JsonAlias ("codeFipe")String codigoFipe,
+        @JsonAlias ("referenceMonth")String mesDeRefencia,
+        @JsonAlias ("fuelAcronym")String autonomia
+
+) {
+
     }
 
-    public String getMarca() {
-        return marca;
-    }
-
-    public String getModelo() {
-        return modelo;
-    }
-
-    public Double getValor() {
-        return valor;
-    }
-
-    public String getAnoFabricacao() {
-        return anoFabricacao;
-    }
-
-    @Override
-    public String toString() {
-        return "Veículo{" +
-                "marca='" + marca + '\'' +
-                ", modelo='" + modelo + '\'' +
-                ", valor=" + valor +
-                ", ano de Fabricação='" + anoFabricacao + '\'' +
-                '}';
-    }
-}

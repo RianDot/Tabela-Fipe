@@ -19,13 +19,15 @@ public class ConsumirAPI {
         } catch (IOException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         }
+
         if (response.statusCode() != 200) {
-            throw new RuntimeException("Erro na API: " + response.statusCode() + " - " + response.body());
+            throw new RuntimeException("Erro na API: " + response.statusCode()
+                    + " | URL: " + endereco + " | " + response.body());
         }
 
-        String json = response.body();
-        return json;
+        return response.body();
     }
 }

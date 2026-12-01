@@ -1,8 +1,11 @@
 package com.example.tabelafipe.principal;
 
 import com.example.tabelafipe.model.Dados;
+import com.example.tabelafipe.model.Veiculo;
 import com.example.tabelafipe.service.ConsumirAPI;
 import com.example.tabelafipe.service.ConverterDados;
+
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
@@ -40,10 +43,8 @@ public class Principal {
             }
         }
 
-      var json = consumo.obterDados(endereco);
-      IO.println(json);
-
-      var marcas = converter.obterLista(json, Dados.class);
+      var jsonMarcas = consumo.obterDados(endereco);
+      var marcas = converter.obterLista(jsonMarcas, Dados.class);
       marcas.stream()
               .sorted(Comparator.comparing(Dados::code))
               .forEach(System.out::println);
@@ -60,16 +61,6 @@ public class Principal {
           }
       }
 
-      var buscaMarca = endereco + "/" + codigoMarca + "/models";
-
-      buscaMarca = consumo.obterDados(buscaMarca);
-      var listaMarcas = converter.obterLista(buscaMarca, Dados.class);
-
-      listaMarcas.stream()
-              .sorted(Comparator.comparing(Dados::code))
-              .forEach(System.out::println);
-
-
         var urlModelos = endereco + "/" + codigoMarca + "/models";
         var jsonModelos = consumo.obterDados(urlModelos);
         var listaModelos = converter.obterLista(jsonModelos, Dados.class);
@@ -82,12 +73,44 @@ public class Principal {
         var nomeModelo = ler.nextLine().trim();
 
         List<Dados> modelos = listaModelos.stream()
-                .filter(m -> m.name().toLowerCase().contains(nomeModelo.toLowerCase()))
+                .filter(m -> m.name().toLowerCase().contains(nomeModelo))
+                .sorted(Comparator.comparingInt(m -> Integer.parseInt(m.code())))
                 .toList();
+
+        if (modelos.isEmpty()) {
+            System.out.println("Nenhum modelo encontrado!");
+            return;
+        }
 
         IO.println("Modelos Filtrados: ");
         modelos.forEach(System.out::println);
 
-  }
-}
+        String codigoModelo;
+        while (true) {
+            IO.println("Digite o código Modelo desejado: ");
+            var digitado = ler.nextLine().trim();
 
+            boolean existe = modelos.stream().anyMatch(m -> m.code().equals(digitado));
+            if (existe) {
+                codigoModelo = digitado;
+                break;
+            }
+            IO.println("Código inválido! Digite um dos códigos listados acima");
+        }
+
+        var urlAnos = endereco + "/" + codigoMarca + "/Models/" + codigoModelo + "/years";
+        IO.println("DEBUG url anos: " + urlAnos);
+
+        var jsonAnos = consumo.obterDados(urlAnos);
+        List<Dados> anos = converter.obterLista(jsonAnos, Dados.class);
+
+        List<Veiculo> veiculos = new ArrayList<>();
+        for (Dados ano : anos) {
+            var urlVeiculo = urlAnos + "/" + ano.code();
+            var jsonVeiculo = consumo.obterDados(urlVeiculo);
+            veiculos.add(converter.converterDados(jsonVeiculo, Veiculo.class));
+        }
+        IO.println("\nVeiculos Filtrados: ");
+        veiculos.forEach(System.out::println);
+}
+}
